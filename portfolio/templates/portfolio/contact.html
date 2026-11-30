@@ -1,0 +1,43 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Contact | {{ owner.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h1>Get In Touch</h1>
+        <p class="muted">Have a question or a project? Send me a message.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+        <div class="card">
+            <h3>Contact details</h3>
+            <p class="muted">Email</p>
+            <p><a href="mailto:{{ owner.email }}">{{ owner.email }}</a></p>
+            <p class="muted">Location</p>
+            <p>{{ owner.location }}</p>
+            <p class="muted">Social</p>
+            <p><a href="{{ owner.linkedin }}" target="_blank" rel="noopener">LinkedIn</a> &middot;
+               <a href="{{ owner.github }}" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+
+        <form method="post" class="card contact-form">
+            {% csrf_token %}
+            {% if messages %}
+                {% for message in messages %}<p class="alert">{{ message }}</p>{% endfor %}
+            {% endif %}
+            {% for field in form %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

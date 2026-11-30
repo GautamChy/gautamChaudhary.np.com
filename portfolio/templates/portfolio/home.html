@@ -1,0 +1,103 @@
+
+
+
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <span class="badge"><span class="dot"></span> Open to Data Science, GenAI and Backend roles</span>
+            <h1>Hi, I'm <span class="gradient-text animated-gradient">{{ owner.name }}</span></h1>
+            <h2 class="hero-role">I'm a <span id="typed" data-words="Data Scientist,GenAI Engineer,Backend Developer">{{ owner.title }}</span><span class="cursor">|</span></h2>
+            <div class="hero-tags">
+                <span>Data Science , </span><span> Generative AI , </span><span> Backend</span>
+            </div>
+            <p class="hero-intro">I work with Python, Pandas,numpy Matplotlib,Seaborn and Scikit-learn for data science, LangChain and LLMs
+    for Generative AI, and Django for backend APIs.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'projects' %}" class="btn">View My Work</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{% static 'images/hero.svg' %}" alt="Developer illustration">
+        </div>
+    </div>
+    <a href="#expertise" class="scroll-down" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- Expertise -->
+<section class="section" id="expertise">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">What I do</span>
+            <h2>My Expertise</h2>
+        </div>
+        <div class="grid-3">
+            {% for item in expertise %}
+            <div class="card reveal">
+                <div class="card-icon">{{ item.icon|safe }}</div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="center"><a href="{% url 'skills' %}" class="link-arrow">See all skills &rarr;</a></div>
+    </div>
+</section>
+
+<!-- Featured projects -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Portfolio</span>
+            <h2>Featured Projects</h2>
+        </div>
+        <div class="grid-3">
+            {% for project in projects %}
+                {% include 'portfolio/_project_card.html' %}
+            {% empty %}
+                <p class="muted">No projects yet. Add some in the admin panel.</p>
+            {% endfor %}
+        </div>
+        <div class="center"><a href="{% url 'projects' %}" class="btn btn-outline">View All Projects</a></div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">How I work</span>
+            <h2>Development Process</h2>
+        </div>
+        <div class="process">
+            {% for p in process %}
+            <div class="process-step reveal">
+                <span class="step-num">{{ p.step }}</span>
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to action -->
+<section class="section">
+    <div class="container">
+        <div class="cta reveal">
+            <h2>Have a project in mind?</h2>
+            <p>Let's work together to build something great.</p>
+            <a href="{% url 'contact' %}" class="btn btn-light">Get In Touch</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

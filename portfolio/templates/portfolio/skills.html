@@ -1,0 +1,31 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Skills | {{ owner.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Toolbox</span>
+        <h1>My Skills</h1>
+        <p class="muted">Technologies I use to bring ideas to life.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-3">
+        {% for group in groups %}
+        <div class="card reveal">
+            <h3>{{ group.label }}</h3>
+            {% for skill in group.skills %}
+            <div class="skill">
+                <div class="skill-top"><span>{{ skill.name }}</span><span class="muted">{{ skill.level }}%</span></div>
+                <div class="bar"><div class="fill" style="width: {{ skill.level }}%"></div></div>
+            </div>
+            {% endfor %}
+        </div>
+        {% empty %}
+            <p class="muted">No skills yet. Add some in the admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

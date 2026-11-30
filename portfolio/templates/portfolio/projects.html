@@ -1,0 +1,23 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Projects | {{ owner.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Portfolio</span>
+        <h1>All Projects</h1>
+        <p class="muted">A selection of things I've built.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-3">
+        {% for project in projects %}
+            {% include 'portfolio/_project_card.html' %}
+        {% empty %}
+            <p class="muted">No projects yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+
+# To active envirinment
+source env/bin/activate
+
+# To run this
+python manage.py runserver
+
+...........
+

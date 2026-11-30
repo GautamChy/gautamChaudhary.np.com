@@ -1,0 +1,28 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{{ project.title }} | {{ owner.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a href="{% url 'projects' %}" class="link-arrow">&larr; Back to projects</a>
+        <h1>{{ project.title }}</h1>
+        <div class="tags">
+            {% for tag in project.tag_list %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container detail">
+        {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="detail-image">
+        {% endif %}
+        <div class="detail-text">{{ project.description|linebreaks }}</div>
+        <div class="hero-buttons">
+            {% if project.live_link %}<a href="{{ project.live_link }}" class="btn" target="_blank" rel="noopener">Live Demo &#8599;</a>{% endif %}
+            {% if project.github_link %}<a href="{{ project.github_link }}" class="btn btn-outline" target="_blank" rel="noopener">View Code</a>{% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

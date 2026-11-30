@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ owner.name }} | {{ owner.title }}{% endblock %}</title>
+    <meta name="description" content="Portfolio of {{ owner.name }}, {{ owner.title }}.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% with current=request.resolver_match.url_name %}
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{% url 'home' %}" class="logo">{{ owner.name }}<span>.</span></a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}">Home</a>
+                <a href="{% url 'about' %}" class="{% if current == 'about' %}active{% endif %}">About</a>
+                <a href="{% url 'skills' %}" class="{% if current == 'skills' %}active{% endif %}">Skills</a>
+                <a href="{% url 'projects' %}" class="{% if current == 'projects' or current == 'project_detail' %}active{% endif %}">Projects</a>
+                <a href="{% url 'contact' %}" class="btn btn-small">Hire Me</a>
+            </nav>
+        </div>
+    </header>
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="{% url 'home' %}" class="logo">{{ owner.name }}<span>.</span></a>
+                <p class="muted">{{ owner.title }} building clean, useful products for the web.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'skills' %}">Skills</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="{{ owner.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="{{ owner.github }}" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="mailto:{{ owner.email }}">{{ owner.email }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; {% now "Y" %} {{ owner.name }}. All rights reserved.</p>
+            <p>Designed &amp; built by {{ owner.name }}</p>
+            
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
