@@ -136,9 +136,16 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 MAILERS = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "HOST": "smtp.gmail.com",
+        "PORT": 587,
+        "USE_TLS": True,
+        "HOST_USER": os.getenv("EMAIL_HOST_USER"),
+        "HOST_PASSWORD": os.getenv("EMAIL_HOST_PASSWORD"),
     },
 }
+
+DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER")
 
 
 SITE_OWNER = {
