@@ -27,12 +27,9 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG', 'False') == 'True'
-ALLOWED_HOSTS = [
-    'localhost',
-    '127.0.0.1',
-    '.onrender.com'
-]
+DEBUG = os.getenv('DEBUG')
+ALLOWED_HOSTS = [ ]
+
 
 
 
@@ -57,7 +54,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+               
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -150,4 +147,8 @@ SITE_OWNER = {
     'github': 'https://github.com/GautamChy',
     'linkedin': 'https://www.linkedin.com/in/gautam-chaudhary-9a5757242/',
     'location': 'London, United Kingdom',
+    
+
 }
+
+
