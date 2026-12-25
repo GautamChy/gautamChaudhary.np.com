@@ -6,6 +6,12 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ContactForm
 from .models import Experience, Project, Skill
 
+from django.core.mail import EmailMessage
+from django.conf import settings
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 EXPERTISE = [
     {
@@ -97,10 +103,54 @@ def project_detail(request, pk):
 def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
+
         if form.is_valid():
-            form.save()
-            messages.success(request, "Thanks! Your message has been sent. I'll reply soon.")
+            contact_message = form.save()
+
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            message = form.cleaned_data['message']
+
+            subject = f"New Portfolio Message from {name}"
+
+            body = (
+                f"Name: {name}\n"
+                f"Email: {email}\n\n"
+                f"Message:\n{message}"
+            )
+
+            try:
+                mail = EmailMessage(
+                    subject=subject,
+                    body=body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=['chygautam01@gmail.com'],
+                    reply_to=[email],
+                )
+
+                if mail.send(fail_silently=False) != 1:
+                    raise RuntimeError("Email was not sent")
+
+                messages.success(
+                    request,
+                    "Thanks! Your message has been sent. I'll reply soon."
+                )
+
+            except Exception:
+                logger.exception("Contact form email failed")
+
+                messages.warning(
+                    request,
+                    "Your message has been saved, but the email notification failed."
+                )
+
             return redirect('contact')
+
     else:
         form = ContactForm()
-    return render(request, 'portfolio/contact.html', {'form': form})
+
+    return render(
+        request,
+        'portfolio/contact.html',
+        {'form': form}
+    )
