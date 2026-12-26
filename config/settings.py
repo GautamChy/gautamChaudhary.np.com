@@ -35,6 +35,8 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'gautamchaudhary.tech',
     'www.gautamchaudhary.tech',
+    'gautamchy.com',
+    'www.gautamchy.com',
 ]
 
 
@@ -180,4 +182,6 @@ if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [
         'https://gautamchaudhary.tech',
         'https://www.gautamchaudhary.tech',
+        'https://gautamchy.com',
+        'https://www.gautamchy.com',
     ]
